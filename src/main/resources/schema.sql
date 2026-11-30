@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS users (
+    user_id SERIAL PRIMARY KEY,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL DEFAULT 'USER',
+    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    password_change_required BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS "Album" (
+    "AlbumId" SERIAL PRIMARY KEY,
+    "Title" VARCHAR(160) NOT NULL,
+    "ArtistId" INTEGER NOT NULL
+);
