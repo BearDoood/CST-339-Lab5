@@ -1,0 +1,41 @@
+# Album Application
+
+Spring Boot app with a REST API for albums, a Thymeleaf interface for registration, login, and user administration, and Spring Security protecting both.
+
+## Security
+
+Browser pages use form login. The REST API accepts HTTP Basic, which Swagger and Postman send.
+
+| Operation | USER | ADMIN |
+|-----------|------|-------|
+| GET (API) | yes | yes |
+| POST, PUT, PATCH, DELETE (API) | no | yes |
+| User administration page | no | yes |
+
+Public: landing page, register, login, Swagger UI, and the OpenAPI docs. Swagger being public does not make the API public. API calls still need valid credentials.
+
+Passwords are stored as BCrypt hashes. Registration always creates a USER. On startup the app creates the `users` and `Album` tables if they are missing. It also sets the `admin` account from the `BOOTSTRAP_ADMIN_HASH` environment variable when there is no enabled administrator, or when the existing admin still has a plain text password. No passwords or hashes are committed.
+
+## Run locally
+
+1. Install Java 17 and Maven, and start PostgreSQL.
+2. In PowerShell, from this folder, run `powershell -ExecutionPolicy Bypass -File .\run.ps1`. It asks for the database URL, username, password, and the instructor BCrypt hash, runs the tests, and starts the app.
+3. Open `http://localhost:8080` and log in as `admin` with `password`. You are asked to change it.
+
+To set the values yourself instead:
+
+```powershell
+$env:DB_URL = "jdbc:postgresql://localhost:5432/chinook"
+$env:DB_USERNAME = "postgres"
+$env:DB_PASSWORD = "yourpassword"
+$env:BOOTSTRAP_ADMIN_HASH = "the instructor hash"
+mvn spring-boot:run
+```
+
+## Tests
+
+`mvn test` runs the security tests against an in memory H2 database, so no real credentials are needed.
+
+## Deploy
+
+Build the image with the included `Dockerfile`. On the hosting platform set `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, and `BOOTSTRAP_ADMIN_HASH` as environment variables. Do not commit them. The tables and admin account are created when the app starts. Confirm the `users` table holds BCrypt hashes.
