@@ -7,19 +7,20 @@ CREATE TABLE IF NOT EXISTS users (
     password_change_required BOOLEAN NOT NULL DEFAULT TRUE
 );
 
-CREATE TABLE IF NOT EXISTS "Album" (
-    "AlbumId" SERIAL PRIMARY KEY,
-    "Title" VARCHAR(160) NOT NULL,
-    "ArtistId" INTEGER NOT NULL
+-- Chinook tables, only created when the database does not already have them
+CREATE TABLE IF NOT EXISTS album (
+    album_id SERIAL PRIMARY KEY,
+    title VARCHAR(160) NOT NULL,
+    artist_id INTEGER NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS "Artist" (
-    "ArtistId" SERIAL PRIMARY KEY,
-    "Name" VARCHAR(120)
+CREATE TABLE IF NOT EXISTS artist (
+    artist_id SERIAL PRIMARY KEY,
+    name VARCHAR(120)
 );
 
-CREATE TABLE IF NOT EXISTS "Track" (
-    "TrackId" SERIAL PRIMARY KEY,
-    "Name" VARCHAR(200) NOT NULL DEFAULT '',
-    "AlbumId" INTEGER
+CREATE TABLE IF NOT EXISTS track (
+    track_id SERIAL PRIMARY KEY,
+    name VARCHAR(200) NOT NULL DEFAULT '',
+    album_id INTEGER
 );
