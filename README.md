@@ -43,10 +43,19 @@ GET /api/albums?title=love&page=0&size=20
 
 It takes the same `page` and `size` as the album list, and `sort` works with `title` or `albumId`. It sorts by title unless you say otherwise.
 
+| Parameter | Meaning |
+|-----------|---------|
+| `artistName` | optional, keeps albums whose artist name contains the text, ignoring case |
+| `title` | optional, keeps albums whose title contains the text, ignoring case |
+
 ```
 GET /api/albums/summaries
 GET /api/albums/summaries?page=1&size=20
+GET /api/albums/summaries?artistName=ac/dc
+GET /api/albums/summaries?artistName=black&title=album&page=0&size=10
 ```
+
+The filters run inside the joined query, and `totalElements` counts the matching albums.
 
 ## Run locally
 

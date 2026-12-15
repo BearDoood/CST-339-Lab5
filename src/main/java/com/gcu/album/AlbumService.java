@@ -26,9 +26,19 @@ public class AlbumService
         return albumRepository.findByTitleContainingIgnoreCase(title.trim(), pageable).map(this::toDto);
     }
 
-    public Page<AlbumSummary> findSummaries(Pageable pageable)
+    public Page<AlbumSummary> findSummaries(String title, String artistName, Pageable pageable)
     {
-        return albumRepository.findSummaries(pageable);
+        return albumRepository.findSummaries(likePattern(title), likePattern(artistName), pageable);
+    }
+
+    // lower case with % around it, a missing filter becomes % and matches everything
+    private String likePattern(String text)
+    {
+        if (text == null || text.isBlank())
+        {
+            return "%";
+        }
+        return "%" + text.trim().toLowerCase() + "%";
     }
 
     public Optional<AlbumDto> findById(Long id)

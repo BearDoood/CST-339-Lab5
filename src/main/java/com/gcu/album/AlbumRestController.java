@@ -44,11 +44,13 @@ public class AlbumRestController
     // the fixed path wins over /{id}, so summaries is never read as an album id
     @Operation(summary = "List album summaries one page at a time",
                description = "Each row has the album id, title and artist name. Same page, size and sort parameters as the album list. "
-                         + "Sort by title or albumId.")
+                         + "Sort by title or albumId. artistName and title are optional and keep rows that contain the text, ignoring case.")
     @GetMapping("/summaries")
-    public Page<AlbumSummary> summaries(@ParameterObject @PageableDefault(size = 20, sort = {"title", "albumId"}) Pageable pageable)
+    public Page<AlbumSummary> summaries(@RequestParam(required = false) String artistName,
+                                        @RequestParam(required = false) String title,
+                                        @ParameterObject @PageableDefault(size = 20, sort = {"title", "albumId"}) Pageable pageable)
     {
-        return albumService.findSummaries(pageable);
+        return albumService.findSummaries(title, artistName, pageable);
     }
 
     @GetMapping("/{id}")
