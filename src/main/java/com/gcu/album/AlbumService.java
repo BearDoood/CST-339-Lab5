@@ -1,7 +1,8 @@
 package com.gcu.album;
 
-import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,9 +16,29 @@ public class AlbumService
         this.albumRepository = albumRepository;
     }
 
-    public List<AlbumDto> findAll()
+    // the database does the limit, offset, order by and count
+    public Page<AlbumDto> findAll(String title, Pageable pageable)
     {
-        return albumRepository.findAll().stream().map(this::toDto).toList();
+        if (title == null || title.isBlank())
+        {
+            return albumRepository.findAll(pageable).map(this::toDto);
+        }
+        return albumRepository.findByTitleContainingIgnoreCase(title.trim(), pageable).map(this::toDto);
+    }
+
+    public Page<AlbumSummary> findSummaries(String title, String artistName, Pageable pageable)
+    {
+        return albumRepository.findSummaries(likePattern(title), likePattern(artistName), pageable);
+    }
+
+    // lower case with % around it, a missing filter becomes % and matches everything
+    private String likePattern(String text)
+    {
+        if (text == null || text.isBlank())
+        {
+            return "%";
+        }
+        return "%" + text.trim().toLowerCase() + "%";
     }
 
     public Optional<AlbumDto> findById(Long id)

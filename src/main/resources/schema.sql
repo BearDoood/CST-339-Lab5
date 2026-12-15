@@ -12,3 +12,14 @@ CREATE TABLE IF NOT EXISTS "Album" (
     "Title" VARCHAR(160) NOT NULL,
     "ArtistId" INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS "Artist" (
+    "ArtistId" SERIAL PRIMARY KEY,
+    "Name" VARCHAR(120)
+);
+
+CREATE TABLE IF NOT EXISTS "Track" (
+    "TrackId" SERIAL PRIMARY KEY,
+    "Name" VARCHAR(200) NOT NULL DEFAULT '',
+    "AlbumId" INTEGER
+);
