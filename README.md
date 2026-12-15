@@ -16,6 +16,25 @@ Public: landing page, register, login, Swagger UI, and the OpenAPI docs. Swagger
 
 Passwords are stored as BCrypt hashes. Registration always creates a USER. On startup the app creates the `users` and `Album` tables if they are missing. It also sets the `admin` account from the `BOOTSTRAP_ADMIN_HASH` environment variable when there is no enabled administrator, or when the existing admin still has a plain text password. No passwords or hashes are committed.
 
+## Albums API
+
+`GET /api/albums` returns one page of albums, not the whole table. The body is a Spring Data page: `content` holds the albums and `totalElements` holds the full count.
+
+| Parameter | Meaning | Default |
+|-----------|---------|---------|
+| `page` | page number, starting at 0 | 0 |
+| `size` | albums per page | 20 |
+| `sort` | an album field (`title`, `albumId`, `artistId`), add `,desc` to reverse | database order |
+
+```
+GET /api/albums
+GET /api/albums?page=1&size=20
+GET /api/albums?page=0&size=50&sort=title
+GET /api/albums?sort=title,desc
+```
+
+`page=0&size=20&sort=title` is a top 20 by title, and `size=50` makes it a top 50. Sort has to name a real album field, so `sort=string` fails.
+
 ## Run locally
 
 1. Install Java 17 and Maven, and start PostgreSQL.

@@ -1,7 +1,11 @@
 package com.gcu.album;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
-import java.util.List;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -25,10 +29,13 @@ public class AlbumRestController
         this.albumService = albumService;
     }
 
+    // spring turns ?page=0&size=20&sort=title into the Pageable, no parsing here
+    @Operation(summary = "List albums one page at a time",
+               description = "page starts at 0, size defaults to 20, sort is an album field like title or albumId, add ,desc to reverse it")
     @GetMapping
-    public List<AlbumDto> list()
+    public Page<AlbumDto> list(@ParameterObject @PageableDefault(size = 20) Pageable pageable)
     {
-        return albumService.findAll();
+        return albumService.findAll(pageable);
     }
 
     @GetMapping("/{id}")
