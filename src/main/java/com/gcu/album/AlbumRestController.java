@@ -41,6 +41,16 @@ public class AlbumRestController
         return albumService.findAll(title, pageable);
     }
 
+    // the fixed path wins over /{id}, so summaries is never read as an album id
+    @Operation(summary = "List album summaries one page at a time",
+               description = "Each row has the album id, title and artist name. Same page, size and sort parameters as the album list. "
+                         + "Sort by title or albumId.")
+    @GetMapping("/summaries")
+    public Page<AlbumSummary> summaries(@ParameterObject @PageableDefault(size = 20, sort = {"title", "albumId"}) Pageable pageable)
+    {
+        return albumService.findSummaries(pageable);
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<AlbumDto> get(@PathVariable Long id)
     {

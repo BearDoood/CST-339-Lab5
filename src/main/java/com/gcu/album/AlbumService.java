@@ -26,6 +26,11 @@ public class AlbumService
         return albumRepository.findByTitleContainingIgnoreCase(title.trim(), pageable).map(this::toDto);
     }
 
+    public Page<AlbumSummary> findSummaries(Pageable pageable)
+    {
+        return albumRepository.findSummaries(pageable);
+    }
+
     public Optional<AlbumDto> findById(Long id)
     {
         return albumRepository.findById(id).map(this::toDto);

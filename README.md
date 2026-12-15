@@ -37,6 +37,17 @@ GET /api/albums?title=love&page=0&size=20
 
 `page=0&size=20&sort=title` is a top 20 by title, and `size=50` makes it a top 50. Sort has to name a real album field, so `sort=string` fails. With a title filter, `totalElements` is the number of matches, and a title with no matches gives an empty page, not an error.
 
+### Album summaries
+
+`GET /api/albums/summaries` is a read only query. Each row is an `AlbumSummary` record with `albumId`, `title`, and `artistName`. The artist name comes from a join to the Chinook `Artist` table. `AlbumDto` is still the message for create and update, and it still carries `artistId`. There is no artist API.
+
+It takes the same `page` and `size` as the album list, and `sort` works with `title` or `albumId`. It sorts by title unless you say otherwise.
+
+```
+GET /api/albums/summaries
+GET /api/albums/summaries?page=1&size=20
+```
+
 ## Run locally
 
 1. Install Java 17 and Maven, and start PostgreSQL.
