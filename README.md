@@ -14,7 +14,7 @@ Browser pages use form login. The REST API accepts HTTP Basic, which Swagger and
 
 Public: landing page, register, login, Swagger UI, and the OpenAPI docs. Swagger being public does not make the API public. API calls still need valid credentials.
 
-Passwords are stored as BCrypt hashes. Registration always creates a USER. On startup the app creates the `users` and `Album` tables if they are missing. It also sets the `admin` account from the `BOOTSTRAP_ADMIN_HASH` environment variable when there is no enabled administrator, or when the existing admin still has a plain text password. No passwords or hashes are committed.
+Passwords are stored as BCrypt hashes. Registration always creates a USER. On startup the app creates the `users` table and the Chinook `album`, `artist`, and `track` tables if they are missing. It also sets the `admin` account from the `BOOTSTRAP_ADMIN_HASH` environment variable when there is no enabled administrator, or when the existing admin still has a plain text password. No passwords or hashes are committed.
 
 ## Albums API
 

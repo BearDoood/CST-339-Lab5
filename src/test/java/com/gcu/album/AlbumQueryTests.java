@@ -41,12 +41,12 @@ class AlbumQueryTests
         saveUser("admin", "password", "ADMIN");
         saveUser("bob", "bobpass", "USER");
 
-        jdbc.update("delete from \"Track\"");
-        jdbc.update("delete from \"Artist\"");
+        jdbc.update("delete from \"track\"");
+        jdbc.update("delete from \"artist\"");
         albums.deleteAll();
 
-        jdbc.update("insert into \"Artist\" (\"ArtistId\", \"Name\") values (1, 'AC/DC')");
-        jdbc.update("insert into \"Artist\" (\"ArtistId\", \"Name\") values (2, 'Black Sabbath')");
+        jdbc.update("insert into \"artist\" (\"artist_id\", \"name\") values (1, 'AC/DC')");
+        jdbc.update("insert into \"artist\" (\"artist_id\", \"name\") values (2, 'Black Sabbath')");
 
         for (int i = 1; i <= 22; i++)
         {
@@ -80,7 +80,7 @@ class AlbumQueryTests
     {
         for (int i = 0; i < count; i++)
         {
-            jdbc.update("insert into \"Track\" (\"TrackId\", \"AlbumId\") values (?, ?)", ++nextTrackId, album.getAlbumId());
+            jdbc.update("insert into \"track\" (\"track_id\", \"album_id\") values (?, ?)", ++nextTrackId, album.getAlbumId());
         }
     }
 

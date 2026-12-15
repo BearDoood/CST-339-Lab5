@@ -9,18 +9,18 @@ import jakarta.persistence.Table;
 
 // maps to the Chinook Album table
 @Entity
-@Table(name = "Album")
+@Table(name = "album")
 public class Album
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "AlbumId")
+    @Column(name = "album_id")
     private Long albumId;
 
-    @Column(name = "Title", nullable = false)
+    @Column(name = "title", nullable = false)
     private String title;
 
-    @Column(name = "ArtistId", nullable = false)
+    @Column(name = "artist_id", nullable = false)
     private Integer artistId;
 
     public Long getAlbumId() { return albumId; }
