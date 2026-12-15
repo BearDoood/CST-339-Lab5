@@ -39,7 +39,7 @@ GET /api/albums?title=love&page=0&size=20
 
 ### Album summaries
 
-`GET /api/albums/summaries` is a read only query. Each row is an `AlbumSummary` record with `albumId`, `title`, and `artistName`. The artist name comes from a join to the Chinook `Artist` table. `AlbumDto` is still the message for create and update, and it still carries `artistId`. There is no artist API.
+`GET /api/albums/summaries` is a read only query. Each row is an `AlbumSummary` record with `albumId`, `title`, `artistName`, and `trackCount`. The artist name comes from a join to the Chinook `Artist` table, and the track count is a `COUNT` over the `Track` table grouped by album. Albums with no tracks show a `trackCount` of 0. `AlbumDto` is still the message for create and update, and it still carries `artistId`. There is no artist API and no track API.
 
 It takes the same `page` and `size` as the album list, and `sort` works with `title` or `albumId`. It sorts by title unless you say otherwise.
 
@@ -55,7 +55,7 @@ GET /api/albums/summaries?artistName=ac/dc
 GET /api/albums/summaries?artistName=black&title=album&page=0&size=10
 ```
 
-The filters run inside the joined query, and `totalElements` counts the matching albums.
+The filters run inside the joined query, and `totalElements` counts the matching albums, not tracks.
 
 ## Run locally
 
