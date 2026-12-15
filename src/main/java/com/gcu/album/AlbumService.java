@@ -17,9 +17,13 @@ public class AlbumService
     }
 
     // the database does the limit, offset, order by and count
-    public Page<AlbumDto> findAll(Pageable pageable)
+    public Page<AlbumDto> findAll(String title, Pageable pageable)
     {
-        return albumRepository.findAll(pageable).map(this::toDto);
+        if (title == null || title.isBlank())
+        {
+            return albumRepository.findAll(pageable).map(this::toDto);
+        }
+        return albumRepository.findByTitleContainingIgnoreCase(title.trim(), pageable).map(this::toDto);
     }
 
     public Optional<AlbumDto> findById(Long id)

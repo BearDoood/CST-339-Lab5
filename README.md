@@ -25,15 +25,17 @@ Passwords are stored as BCrypt hashes. Registration always creates a USER. On st
 | `page` | page number, starting at 0 | 0 |
 | `size` | albums per page | 20 |
 | `sort` | an album field (`title`, `albumId`, `artistId`), add `,desc` to reverse | database order |
+| `title` | optional, keeps albums whose title contains the text, ignoring case | all albums |
 
 ```
 GET /api/albums
 GET /api/albums?page=1&size=20
 GET /api/albums?page=0&size=50&sort=title
 GET /api/albums?sort=title,desc
+GET /api/albums?title=love&page=0&size=20
 ```
 
-`page=0&size=20&sort=title` is a top 20 by title, and `size=50` makes it a top 50. Sort has to name a real album field, so `sort=string` fails.
+`page=0&size=20&sort=title` is a top 20 by title, and `size=50` makes it a top 50. Sort has to name a real album field, so `sort=string` fails. With a title filter, `totalElements` is the number of matches, and a title with no matches gives an empty page, not an error.
 
 ## Run locally
 

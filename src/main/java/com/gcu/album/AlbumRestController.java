@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 // no role checks here, SecurityConfig decides who can call which method
@@ -31,11 +32,13 @@ public class AlbumRestController
 
     // spring turns ?page=0&size=20&sort=title into the Pageable, no parsing here
     @Operation(summary = "List albums one page at a time",
-               description = "page starts at 0, size defaults to 20, sort is an album field like title or albumId, add ,desc to reverse it")
+               description = "page starts at 0, size defaults to 20, sort is an album field like title or albumId, add ,desc to reverse it. "
+                         + "title is optional and keeps albums whose title contains the text, ignoring case")
     @GetMapping
-    public Page<AlbumDto> list(@ParameterObject @PageableDefault(size = 20) Pageable pageable)
+    public Page<AlbumDto> list(@RequestParam(required = false) String title,
+                               @ParameterObject @PageableDefault(size = 20) Pageable pageable)
     {
-        return albumService.findAll(pageable);
+        return albumService.findAll(title, pageable);
     }
 
     @GetMapping("/{id}")
