@@ -55,7 +55,6 @@ class AlbumQueryTests
         addTracks(saveAlbum("Back in Black", 1), 3);
         addTracks(saveAlbum("Let There Be Rock", 1), 2);
         saveAlbum("Empty Album", 2);
-        nextTrackId = 0;
     }
 
     private void saveUser(String name, String pw, String role)
